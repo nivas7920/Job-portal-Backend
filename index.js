@@ -17,14 +17,20 @@ app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
 
+
 const corsOptions = {
-    origin: ["http://localhost:5173"], // URL of your frontend
-    credentials: true, // Allow cookies and other credentials
-    methods: ["GET", "POST", "PUT", "DELETE"], // Allowed HTTP methods
+
+  // origin: ["http://localhost:5173"], // URL of your frontend
+  origin: "https://job-portal-frontend-ten-gamma.vercel.app",
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 };
 
-// Apply the CORS middleware with options
 app.use(cors(corsOptions));
+
+//  REQUIRED FOR VERCEL 
+app.options("*", cors(corsOptions));
 
 app.get("/home", (req, res)=>{
     return res.status(200).json({
